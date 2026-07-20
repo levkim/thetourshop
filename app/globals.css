@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+  thetourshop 디자인 토큰 — DESIGN.md가 원천.
+  다큐멘터리 에디토리얼: 종이 위의 잉크, 색은 행동(오렌지)에만.
+*/
+@theme {
+  /* Color — restrained */
+  --color-paper: #faf8f5;
+  --color-surface: #ffffff;
+  --color-line: #e8e4dd;
+  --color-ink: #1a1a18;
+  --color-muted: #6b6862;
+  --color-faint: #9c9890;
+  --color-action: #d9531e; /* 구조 오렌지 — 신청·확인 행동에만 */
+  --color-action-deep: #b84312;
+  --color-success: #2f6b4f;
+  --color-warning: #b87a2b;
+  --color-error: #b3392b;
+  --color-info: #3a5f7d;
+
+  /* Typography — layout.tsx의 next/font 변수를 연결 */
+  --font-display: var(--font-maruburi), "MaruBuri", serif;
+  --font-sans: var(--font-wanted), "Wanted Sans", sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
+
+  /* Radius — 계층적. 전부 같은 라운드 금지 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 날짜·인원·가격 — 자릿수 흔들림 방지 */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
