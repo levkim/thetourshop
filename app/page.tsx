@@ -60,6 +60,18 @@ export default function Home() {
             );
           })}
         </ul>
+
+        <div className="mt-16 border-t border-line pt-8">
+          <p className="text-muted">
+            사람들을 이끌고 떠나본 적 있나요?{" "}
+            <Link
+              href="/host/apply"
+              className="text-ink border-b border-ink pb-0.5"
+            >
+              내 여행을 상품으로 만들기 →
+            </Link>
+          </p>
+        </div>
       </main>
     </div>
   );
