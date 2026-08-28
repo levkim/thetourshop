@@ -26,6 +26,20 @@
 
 초기 단계에 무거운 규정·게이트를 만들지 않는다. 설계 문서의 상태 흐름과 테스트 목록은 **의무가 아니라 참고 지도/메뉴**다. 되돌리기 비싼 것만 지키고, 나머지는 만들면서 배운다.
 
+## 개발 워크플로우 — paperthin 상시 사용 (사용자 지시 2026-07-20)
+
+앞으로 모든 개발은 **paperthin 스킬 모음집**(`~/.agents/skills/`, source `LilMGenius/paperthin`)을 최대한 활용한다. 철학이 위 "얇게 가라"와 일치 — 코드는 죽게 두고 검증된 최소 v0만 남긴다.
+
+개발 루프에 상시로 엮을 것:
+- **readchk** — 비용 큰 작업 착수 전 지시 이해를 내부적으로 재확인
+- **build (얇게)** — T2 방식: 테이블 하나 + 폼 하나 + RLS. 조기 추상화·미사용 코드 금지
+- **sip** — 무언가 만들거나 고친 직후, "완료" 선언 전 자가 taste-test
+- **shower** — 핸드오프/커밋 전 제로컨텍스트 눈으로 콜드리드
+- **re0 / re0-loop / re0-memo / re0-work** — 반복 후 드리프트 정리, 실패 사이클을 교훈으로
+- **nba** — 다음 수가 모호할 때 메뉴가 아닌 단일 최선 수
+
+이건 gstack 스킬을 대체하지 않는다 — 병행한다. 무거운 계획 게이트(plan-eng-review 3라운드 등)는 이미 완료됐으니, 구현 단계에선 paperthin의 가벼운 검증 루프를 기본으로 쓴다.
+
 ## Design System
 
 Always read [DESIGN.md](DESIGN.md) before making any visual or UI decisions.
