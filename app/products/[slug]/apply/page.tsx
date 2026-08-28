@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct } from "@/lib/products";
+import { getProduct, formatDateRange } from "@/lib/products";
+import ApplyForm from "./ApplyForm";
 
-/* T2에서 실제 신청 폼으로 교체 — 지금은 죽은 링크 방지용 안내 */
+/* T2: 실제 신청 폼 — 제출 시 Supabase bookings 에 REQUESTED 저장 (후결제, 무결제) */
 export default async function ApplyPage({
   params,
 }: {
@@ -12,19 +12,17 @@ export default async function ApplyPage({
   const product = getProduct(slug);
   if (!product) notFound();
 
+  // 지금은 회차 1개. 여러 회차가 되면 선택 UI로 확장.
+  const departure = product.departures[0];
+
   return (
-    <main className="flex-1 mx-auto max-w-[640px] px-6 py-24 text-center">
-      <h1 className="font-display text-3xl font-semibold">신청 폼 준비 중입니다</h1>
-      <p className="mt-4 text-muted leading-relaxed">
-        곧 이 자리에서 신청을 받을 수 있어요. 신청은 무료이며, 결제는 여행사
-        확정 후에 따로 안내드립니다.
-      </p>
-      <Link
-        href={`/products/${product.slug}`}
-        className="inline-block mt-8 text-sm border-b border-ink pb-0.5"
-      >
-        ← 상품으로 돌아가기
-      </Link>
+    <main className="flex-1 mx-auto max-w-[560px] px-6 py-20">
+      <ApplyForm
+        slug={product.slug}
+        departureId={departure.id}
+        productTitle={product.title}
+        dateRange={formatDateRange(departure.startDate, departure.endDate)}
+      />
     </main>
   );
 }
