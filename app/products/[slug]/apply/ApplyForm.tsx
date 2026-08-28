@@ -88,6 +88,51 @@ export default function ApplyForm({
           />
         </Field>
 
+        <Field label="생년월일" htmlFor="birthdate">
+          <input
+            id="birthdate"
+            name="birthdate"
+            type="date"
+            required
+            max={new Date().toISOString().slice(0, 10)}
+            className="ts-input font-mono"
+          />
+        </Field>
+
+        <fieldset>
+          <legend className="block text-sm text-muted mb-1.5">성별</legend>
+          <div className="flex gap-3">
+            {(["남", "여"] as const).map((g) => (
+              <label
+                key={g}
+                className="flex-1 flex items-center justify-center gap-2 border border-line rounded-md py-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:text-ink text-muted"
+              >
+                <input
+                  type="radio"
+                  name="gender"
+                  value={g}
+                  required
+                  className="accent-action"
+                />
+                {g}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <Field label="이메일" htmlFor="email">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            className="ts-input"
+            placeholder="you@example.com"
+          />
+        </Field>
+
         <Field label="인원" htmlFor="partySize">
           <input
             id="partySize"
