@@ -13,14 +13,28 @@ export default function HostApplyForm() {
   );
 
   if ("ok" in state && state.ok) {
+    const duplicate = "duplicate" in state && state.duplicate;
     return (
       <div className="text-center">
-        <h1 className="font-display text-3xl font-semibold">지원이 접수됐어요</h1>
+        <h1 className="font-display text-3xl font-semibold">
+          {duplicate ? "이미 지원해 주셨어요" : "지원이 접수됐어요"}
+        </h1>
         <p className="mt-4 text-muted leading-relaxed">
-          {state.name} 님, 지원 감사합니다. 여행사가 기획을 검토한 뒤
-          연락드립니다.
-          <br />
-          함께 상품을 다듬어 호스트로 데뷔하실 수 있게 도와드릴게요.
+          {duplicate ? (
+            <>
+              {state.name} 님, 이 번호로 이미 지원 내역이 있어요. 검토 중이니 곧
+              연락드릴게요.
+              <br />
+              추가로 기획하고 싶은 여행이 있으면 연락 주시면 함께 도와드립니다.
+            </>
+          ) : (
+            <>
+              {state.name} 님, 지원 감사합니다. 여행사가 기획을 검토한 뒤
+              연락드립니다.
+              <br />
+              함께 상품을 다듬어 호스트로 데뷔하실 수 있게 도와드릴게요.
+            </>
+          )}
         </p>
         <Link
           href="/"

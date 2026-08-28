@@ -4,6 +4,7 @@ import { getServerSupabase } from "@/lib/supabase/server";
 
 export type HostApplyState =
   | { ok: true; name: string }
+  | { ok: true; name: string; duplicate: true } // 이미 지원한 번호
   | { ok: false; error: string }
   | { idle: true };
 
@@ -55,7 +56,8 @@ export async function submitHostApplication(
 
   if (error) {
     if (error.code === "23505") {
-      return { ok: true, name }; // 중복 지원 무해
+      // 같은 번호로 이미 지원함 — 조용히 성공인 척하지 않고 정직하게 안내.
+      return { ok: true, name, duplicate: true };
     }
     return {
       ok: false,
